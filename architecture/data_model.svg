@@ -1,0 +1,108 @@
+<svg width="680" height="740" viewBox="0 0 680 740" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="680" height="740" fill="#ffffff"/>
+
+  <!-- FACT TABLE header -->
+  <rect x="100" y="24" width="480" height="34" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="340" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f">fact_appointments_monthly</text>
+
+  <!-- FACT TABLE body -->
+  <rect x="100" y="57" width="480" height="168" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
+
+  <!-- left column -->
+  <text x="116" y="80"  font-size="11" fill="#333">🔑 practice_key   INT  (FK)</text>
+  <text x="116" y="102" font-size="11" fill="#333">🔑 date_key   INT  (FK)</text>
+  <text x="116" y="124" font-size="11" fill="#333">hcp_type   STRING</text>
+  <text x="116" y="146" font-size="11" fill="#333">appt_mode   STRING</text>
+  <text x="116" y="168" font-size="11" fill="#333">national_category   STRING</text>
+  <text x="116" y="190" font-size="11" fill="#333">appt_status   STRING</text>
+  <text x="116" y="212" font-size="11" fill="#333">time_between_book_appt   STRING</text>
+
+  <!-- right column -->
+  <text x="356" y="80"  font-size="11" fill="#333">appointment_count   BIGINT</text>
+  <text x="356" y="102" font-size="11" fill="#555">Grain: practice × month</text>
+  <text x="356" y="124" font-size="11" fill="#555">Partitioned by date_key</text>
+  <text x="356" y="146" font-size="11" fill="#555">Incremental Delta MERGE</text>
+  <text x="356" y="168" font-size="11" fill="#555">Watermark-controlled refresh</text>
+
+  <!-- centre divider -->
+  <line x1="346" y1="60" x2="346" y2="224" stroke="#d97706" stroke-width="0.5"/>
+  <line x1="100" y1="224" x2="580" y2="224" stroke="#d97706" stroke-width="1"/>
+
+  <!-- join arrows -->
+  <path d="M200 224 L200 348" fill="none" stroke="#555" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+  <text x="156" y="288" font-size="11" fill="#555" text-anchor="middle">many → 1</text>
+
+  <path d="M480 224 L480 348" fill="none" stroke="#555" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+  <text x="524" y="288" font-size="11" fill="#555" text-anchor="middle">many → 1</text>
+
+  <!-- DIM_PRACTICE header -->
+  <rect x="40" y="348" width="270" height="34" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="175" y="366" text-anchor="middle" font-size="14" font-weight="700" fill="#134e4a">dim_practice</text>
+
+  <!-- DIM_PRACTICE body -->
+  <rect x="40" y="382" width="270" height="166" fill="#f0fdf9" stroke="#0d9488" stroke-width="1"/>
+  <text x="56" y="402" font-size="11" fill="#333">🔑 practice_key   INT  (surrogate)</text>
+  <text x="56" y="424" font-size="11" fill="#333">practice_code   STRING  (natural)</text>
+  <text x="56" y="446" font-size="11" fill="#333">practice_name   STRING</text>
+  <text x="56" y="468" font-size="11" fill="#333">pcn_name   STRING</text>
+  <text x="56" y="490" font-size="11" fill="#333">borough   STRING</text>
+  <text x="56" y="512" font-size="11" fill="#333">publication_month   DATE</text>
+  <text x="56" y="534" font-size="11" fill="#333">supplier   STRING</text>
+  <line x1="40" y1="548" x2="310" y2="548" stroke="#0d9488" stroke-width="1"/>
+
+  <!-- DIM_DATE header -->
+  <rect x="370" y="348" width="270" height="34" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="505" y="366" text-anchor="middle" font-size="14" font-weight="700" fill="#134e4a">dim_date</text>
+
+  <!-- DIM_DATE body -->
+  <rect x="370" y="382" width="270" height="166" fill="#f0fdf9" stroke="#0d9488" stroke-width="1"/>
+  <text x="386" y="402" font-size="11" fill="#333">🔑 date_key   INT  (YYYYMMDD)</text>
+  <text x="386" y="424" font-size="11" fill="#333">full_date   DATE</text>
+  <text x="386" y="446" font-size="11" fill="#333">calendar_year   INT</text>
+  <text x="386" y="468" font-size="11" fill="#333">calendar_month   INT</text>
+  <text x="386" y="490" font-size="11" fill="#333">month_name   STRING</text>
+  <text x="386" y="512" font-size="11" fill="#333">financial_year   STRING</text>
+  <text x="386" y="534" font-size="11" fill="#333">financial_quarter   STRING</text>
+  <line x1="370" y1="548" x2="640" y2="548" stroke="#0d9488" stroke-width="1"/>
+
+  <!-- METRICS section -->
+  <line x1="40" y1="590" x2="640" y2="590" stroke="#ccc" stroke-width="0.5"/>
+  <text x="340" y="608" text-anchor="middle" font-size="13" font-weight="700" fill="#333">5 metrics surfaced in Power BI</text>
+
+  <!-- Row 1: 3 pills centred -->
+  <rect x="141" y="624" width="108" height="28" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+  <text x="195" y="638" text-anchor="middle" font-size="11" fill="#4c1d95">Same-day rate</text>
+
+  <rect x="259" y="624" width="76" height="28" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+  <text x="297" y="638" text-anchor="middle" font-size="11" fill="#4c1d95">DNA rate</text>
+
+  <rect x="345" y="624" width="194" height="28" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+  <text x="442" y="638" text-anchor="middle" font-size="11" fill="#4c1d95">General consultation rate</text>
+
+  <!-- Row 2: 2 pills centred -->
+  <rect x="206" y="662" width="140" height="28" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+  <text x="276" y="676" text-anchor="middle" font-size="11" fill="#4c1d95">Face to face rate</text>
+
+  <rect x="356" y="662" width="118" height="28" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+  <text x="415" y="676" text-anchor="middle" font-size="11" fill="#4c1d95">GP-led rate</text>
+
+  <!-- Title -->
+  <text x="340" y="712" text-anchor="middle" font-size="12" font-weight="600" fill="#333">Gold star schema · NHS GPAD Analytics Platform</text>
+
+  <!-- Legend -->
+  <rect x="180" y="724" width="12" height="12" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="200" y="735" font-size="11" fill="#444">Fact table</text>
+
+  <rect x="290" y="724" width="12" height="12" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+  <text x="310" y="735" font-size="11" fill="#444">Dimension tables</text>
+
+  <text x="430" y="735" font-size="11" fill="#444">🔑 Surrogate key</text>
+
+</svg>
